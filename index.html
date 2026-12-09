@@ -4,23 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Charging Animation</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Charge Animation">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Charge Animation</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
 body{display:grid;place-items:center}
-main{width:100%;height:100%;display:grid;place-items:center;padding:0}
+main{width:100%;height:100%;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 img{display:block;width:100%;height:100%;object-fit:contain}
 </style>
 </head>
 <body>
-<main>
-<img src="./battery.gif" alt="Animated battery charging">
-</main>
+<main><img src="./battery.gif" alt="Animated battery charging"></main>
 <script>
-document.addEventListener('click',()=>{
-  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
-},{once:true});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
