@@ -3,37 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080510">
-<title>NEXUS CHARGE</title>
+<meta name="theme-color" content="#000000">
+<title>Charging Animation</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080510;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#251044 0%,#10091d 42%,#05040a 100%)}
-.screen{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px;position:relative;isolation:isolate}
-.screen:before,.screen:after{content:"";position:absolute;width:65vmin;height:65vmin;border:1px solid #a855f733;border-radius:50%;z-index:-1;animation:pulse 4s ease-in-out infinite}
-.screen:after{width:88vmin;height:88vmin;animation-delay:1.5s}
-.brand{font-size:12px;letter-spacing:.42em;color:#c7a5ff;font-weight:700}
-.battery-wrap{position:relative;filter:drop-shadow(0 0 22px #a855f7aa)}
-.battery{width:min(58vw,250px);height:min(29vw,125px);border:4px solid #e8d9ff;border-radius:22px;padding:8px;position:relative;box-shadow:0 0 18px #a855f7, inset 0 0 15px #a855f755}
-.battery:after{content:"";position:absolute;right:-15px;top:35%;width:10px;height:30%;background:#e8d9ff;border-radius:0 5px 5px 0;box-shadow:0 0 12px #c084fc}
-.fill{height:100%;width:78%;border-radius:11px;background:linear-gradient(90deg,#7c3aed,#c084fc,#f0abfc);position:relative;overflow:hidden;animation:charge 3s ease-in-out infinite alternate}
-.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff9 48%,transparent 68%);transform:translateX(-100%);animation:shine 2s linear infinite}
-.bolt{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;color:white;text-shadow:0 0 15px #fff,0 0 35px #c084fc;animation:bolt 1.4s ease-in-out infinite}
-.percent{font-size:clamp(54px,15vw,88px);font-weight:200;letter-spacing:-.06em;text-shadow:0 0 24px #c084fc88}
-.status{font-size:12px;letter-spacing:.32em;color:#d9c3ff;animation:flicker 2s infinite}
-.footer{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));font-size:10px;letter-spacing:.25em;color:#806b9d}
-@keyframes pulse{50%{transform:scale(1.08);opacity:.25}}@keyframes charge{to{width:95%}}@keyframes shine{to{transform:translateX(110%)}}@keyframes bolt{50%{transform:scale(1.12);opacity:.75}}@keyframes flicker{50%{opacity:.55}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+body{display:grid;place-items:center}
+main{width:100%;height:100%;display:grid;place-items:center;padding:0}
+img{display:block;width:100%;height:100%;object-fit:contain}
 </style>
 </head>
 <body>
-<main class="screen">
-<div class="brand">NEXUS SYSTEMS</div>
-<div class="battery-wrap"><div class="battery"><div class="fill"></div><div class="bolt">ϟ</div></div></div>
-<div class="percent" id="percent">78%</div>
-<div class="status">CHARGING IN PROGRESS</div>
-<div class="footer">POWERING YOUR WORLD</div>
+<main>
+<img src="./battery.gif" alt="Animated battery charging">
 </main>
 <script>
-let value=78;const el=document.getElementById('percent');setInterval(()=>{value=value>=99?76:value+1;el.textContent=value+'%';},1800);
-document.addEventListener('click',()=>{document.documentElement.requestFullscreen?.().catch(()=>{});},{once:true});
+document.addEventListener('click',()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+},{once:true});
 </script>
-</body></html>
+</body>
+</html>
